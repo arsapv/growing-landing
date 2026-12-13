@@ -1779,3 +1779,37 @@ body.dark .search-clear {
 .form-feedback.error {
     color: #ff9c9c !important;
 }
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 19rem;
+}
+
+.service-card p {
+    margin-bottom: 1.2rem;
+}
+
+.service-order-btn {
+    margin-top: auto;
+    align-self: flex-start;
+    border: 1px solid #ded7ff;
+    background: #f6f3ff;
+    color: var(--accent);
+    border-radius: .65rem;
+    padding: .6rem 1rem;
+    font-size: .84rem;
+    font-weight: 800;
+}
+
+.service-order-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+body.dark .service-order-btn {
+    background: #2c2752;
+    border-color: #3d3770;
+    color: #cfc5ff;
+}

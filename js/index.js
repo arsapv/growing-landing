@@ -213,15 +213,24 @@ skillsList.classList.add('pill-row');
 // Часть 3: Задания 11-13:
 // Добавление массива объектов
 developer.services = [
-    { icon: "◈", 
-        title: "Лендинги", 
-        description: "Современные одностраничные сайты с понятной структурой." },
-    { icon: "▦", 
-        title: "Адаптивная вёрстка", 
-        description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
-    { icon: "⌘", 
-        title: "Интерактивность", 
-        description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
+    {
+        icon: "◈",
+        value: "landing",
+        title: "Лендинги",
+        description: "Современные одностраничные сайты с понятной структурой."
+    },
+    {
+        icon: "▦",
+        value: "responsive",
+        title: "Адаптивная вёрстка",
+        description: "Аккуратные интерфейсы для телефона, планшета и компьютера."
+    },
+    {
+        icon: "⌘",
+        value: "interactive",
+        title: "Интерактивность",
+        description: "Кнопки, формы и динамические элементы — скоро на JavaScript."
+    }
 ];
 
 console.log(developer.services[0].title);
@@ -397,11 +406,18 @@ function createServiceCard(service, index) {
     arrow.classList.add('card-arrow');
     arrow.textContent = "↗";
 
+    const orderBtn = document.createElement("button");
+    orderBtn.type = "button";
+    orderBtn.classList.add("service-order-btn");
+    orderBtn.dataset.service = service.value;
+    orderBtn.textContent = "Заказать ↗";
+
     card.appendChild(icon);
     card.appendChild(number);
     card.appendChild(title);
     card.appendChild(desc);
     card.appendChild(arrow);
+    card.appendChild(orderBtn);
 
     return card;
 }
@@ -417,11 +433,12 @@ function renderServices(services) {
 }
 
 // Задание №15: Добавление новой карточки:
-developer.services.push(
-    { icon: "⚙",
-        title: "Веб-приложения",
-        description: "Разработка интерактивных веб-приложений." }  
-);
+developer.services.push({
+    icon: "⚙",
+    value: "webapp",
+    title: "Веб-приложения",
+    description: "Разработка интерактивных веб-приложений."
+});
 
 // Проверка изменения названия карточки:
 // developer.services[0].title = "Разработка игр";
@@ -1134,4 +1151,15 @@ function validateAgreement() {
 
 messageInput.addEventListener("input", () => {
     messageCounter.textContent = `${messageInput.value.length} / 500`;
+});
+
+// Задание №14: Связь услуг с формой:
+document.querySelector("#services-list").addEventListener("click", (event) => {
+    const orderButton = event.target.closest(".service-order-btn");
+    if (!orderButton) return;
+
+    serviceSelect.value = orderButton.dataset.service;
+    validateService();
+    contactForm.scrollIntoView({ behavior: "smooth" });
+    nameInput.focus({ preventScroll: true });
 });
