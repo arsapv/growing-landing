@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Growing Landing — обо мне</title>
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+        <header class="header">
+            <div class="container header-inner">
+                <a href="index.html" class="brand">
+                    <span class="brand-mark">G</span>
+                    grow<span class="brand-dot">.</span>dev
+                </a>
+
+                <input type="checkbox" id="nav-toggle" class="nav-toggle">
+                <label for="nav-toggle" class="burger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+
+                <nav class="nav">
+                    <a href="index.html">Главная</a>
+                    <a href="index.html#services">Услуги</a>
+                    <a href="index.html#projects">Проекты</a>
+                    <a href="index.html#contact">Контакты</a>
+                </nav>
+
+                <a href="index.html" class="header-cta">
+                    На главную <span>→</span>
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <section id="profile" class="section container">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">01 / ОБО МНЕ</p>
+                        <h2>Мой <em>профиль.</em></h2>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <article class="about-panel">
+                        <div class="eyebrow">
+                            <span class="online-dot"></span>
+                            <span>Учебный профиль</span>
+                        </div>
+
+                        <h3 id="profile-name"></h3>
+                        <p id="profile-description"></p>
+
+                        <div class="pill-row">
+                            <span id="profile-profession"></span>
+                            <span id="profile-city"></span>
+                        </div>
+                    </article>
+
+                    <div class="project-card" style="width: 100%; max-width: 16rem; margin-inline: auto; align-self: start;">
+                        <img src="images/developer.jpg" alt="Фото профиля" style="width: 100%; height: auto; display: block;">
+                        <div class="project-meta">
+                            <div>
+                                <h3>Фото профиля</h3>
+                                <p>Личное фото</p>
+                            </div>
+                            <span>✳</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stats" class="section section-soft">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">02 / РЕЗУЛЬТАТЫ</p>
+                            <h2>Моя <em>статистика.</em></h2>
+                        </div>
+                    </div>
+
+                    <div class="cards">
+                        <article class="service-card">
+                            <div class="service-icon">✓</div>
+                            <span class="card-number">01</span>
+                            <h3>Выполнено</h3>
+                            <p id="projects-total"></p>
+                            <span class="card-arrow">↗</span>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon">▲</div>
+                            <span class="card-number">02</span>
+                            <h3>Темп обучения</h3>
+                            <p id="projects-average"></p>
+                            <span class="card-arrow">↗</span>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon">★</div>
+                            <span class="card-number">03</span>
+                            <h3>Цель — 12 проектов</h3>
+                            <p id="projects-remaining"></p>
+                            <span class="card-arrow">↗</span>
+                        </article>
+                    </div>
+
+                    <div class="about-next">
+                        <div class="faq-item">
+                            <h3>Дополнительный расчёт</h3>
+                            <p id="remainder"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="summary" class="section container">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">03 / ОПИСАНИЕ</p>
+                        <h2>Подробнее о <em>себе.</em></h2>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-panel">
+                        <div class="panel-icon">✳</div>
+                        <h3>Описание профиля</h3>
+                        <p id="sentence-one"></p>
+                        <p id="sentence-two"></p>
+                    </div>
+
+                    <div class="learning-panel">
+                        <p class="learning-caption">ПРОГРЕСС ОБУЧЕНИЯ</p>
+                        <div class="progress-label">
+                            <strong>Текущая профессия</strong>
+                            <span id="change-text">Моя профессия</span>
+                        </div>
+                        <div class="progress-track">
+                            <span></span>
+                        </div>
+                        <p class="about-next">
+                            <a href="index.html" class="about-link-placeholder">
+                                ← Вернуться на главную
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="level" class="section section-soft">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">04 / КВАЛИФИКАЦИЯ</p>
+                            <h2>Мой <em>уровень.</em></h2>
+                        </div>
+                    </div>
+
+                    <div class="cards">
+                        <article class="service-card">
+                            <div class="service-icon">◆</div>
+                            <span class="card-number">01</span>
+                            <h3>Уровень разработчика</h3>
+                            <p id="developer-level"></p>
+                            <span class="card-arrow">↗</span>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon">✓</div>
+                            <span class="card-number">02</span>
+                            <h3>Возрастной статус</h3>
+                            <p id="adult-status"></p>
+                            <span class="card-arrow">↗</span>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon">★</div>
+                            <span class="card-number">03</span>
+                            <h3>Позиция Junior</h3>
+                            <p id="junior-status"></p>
+                            <span class="card-arrow">↗</span>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pricing" class="section container">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">05 / СТОИМОСТЬ</p>
+                        <h2>Доступ и <em>цена.</em></h2>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-panel">
+                        <div class="eyebrow">
+                            <span class="online-dot"></span>
+                            <span id="access-status"></span>
+                        </div>
+
+                        <h3>Доступ и стоимость услуг</h3>
+                        <p id="base-price"></p>
+                        <p id="discount-percent"></p>
+                    </div>
+
+                    <div class="learning-panel">
+                        <p class="learning-caption">ИТОГОВЫЙ РАСЧЁТ</p>
+                        <p id="discount-amount"></p>
+                        <p class="about-next">
+                            <strong id="final-price" class="accent"></strong>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="category" class="section section-soft">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">06 / НАПРАВЛЕНИЕ</p>
+                            <h2>Категория <em>проекта.</em></h2>
+                        </div>
+                    </div>
+
+                    <div class="about-grid">
+                        <div class="about-panel">
+                            <div class="panel-icon">✳</div>
+                            <h3>Выбор категории проекта</h3>
+                            <div class="search-field">
+                                <label for="projectType">Выберите тип проекта</label>
+                                <select id="projectType" style="width: min(100%, 19rem); border: 1px solid var(--border);
+                                border-radius: .7rem; padding: .85rem 1rem; background: #fff; color: var(--ink); font: inherit;">
+                                    <option value="web">Веб-разработка</option>
+                                    <option value="mobile">Мобильная разработка</option>
+                                    <option value="game" selected>Разработка игр</option>
+                                    <option value="design">Дизайн</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="learning-panel" style="background: #fff;">
+                            <p class="learning-caption">ДЕТАЛИ КАТЕГОРИИ</p>
+                            <h3 id="category-name"></h3>
+                            <p id="category-description"></p>
+                            <p id="category-example"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="final-summary" class="section container">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">07 / ИТОГ</p>
+                        <h2>Итоговая <em>карточка.</em></h2>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <article class="service-card">
+                        <div class="service-icon">✦</div>
+                        <span class="card-number">01</span>
+                        <h3>Разработчик</h3>
+                        <p id="summary-name"></p>
+                        <p id="summary-age"></p>
+                        <p id="summary-projects"></p>
+                        <p id="summary-level"></p>
+                        <p id="summary-experience"></p>
+                        <p id="summary-junior"></p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">◈</div>
+                        <span class="card-number">02</span>
+                        <h3>Проект</h3>
+                        <p id="summary-category"></p>
+                        <p id="summary-description"></p>
+                        <p id="summary-example"></p>
+                        <p id="summary-project-status"></p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">✓</div>
+                        <span class="card-number">03</span>
+                        <h3>Доступ и оплата</h3>
+                        <p id="summary-access"></p>
+                        <p id="summary-price"></p>
+                        <p id="summary-discount"></p>
+                        <p id="summary-final-price"></p>
+                    </article>
+                </div>
+
+                <p class="about-next">
+                    <a href="index.html" class="about-link-placeholder">
+                        ← Вернуться на главную
+                    </a>
+                </p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-inner">
+                <a href="index.html" class="brand">
+                    <span class="brand-mark">G</span>
+                    grow<span class="brand-dot">.</span>dev
+                </a>
+                <span>Страница «Обо мне» · Учебный проект Growing Landing</span>
+                <a href="#profile">Наверх ↑</a>
+            </div>
+        </footer>
+
+        <script src="js/script.js" defer></script>
+        <script src="js/about.js" defer></script>
+    </body>
+</html>
