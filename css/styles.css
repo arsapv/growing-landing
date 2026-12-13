@@ -1634,3 +1634,49 @@ body.dark .project-tag {
         grid-template-columns: 1fr;
     }
 }
+
+.search-input-row {
+    display: flex;
+    align-items: stretch;
+    gap: .5rem;
+}
+
+.search-field input {
+    min-width: 13rem;
+    padding: .75rem 1rem;
+    color: var(--ink);
+}
+
+.search-clear {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    border-radius: .7rem;
+    padding: .75rem 1rem;
+    font-size: .82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.search-clear:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+body.dark .search-clear {
+    background: #1f1e33;
+    border-color: var(--border);
+    color: var(--ink);
+}
+
+@media (max-width: 48rem) {
+    .search-field,
+    .search-input-row {
+        width: 100%;
+    }
+
+    .search-field input {
+        min-width: 0;
+        flex: 1;
+    }
+}

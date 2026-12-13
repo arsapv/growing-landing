@@ -804,10 +804,10 @@ function filterByTechnology(list, technology = "all") {
 }
 
 // Промежуточная проверка Задания №10:
-console.log("Проекты с React:", filterByTechnology(projects, "React"));
-techSelect.addEventListener("change", () => {
-    renderProjects(filterByTechnology(projects, techSelect.value));
-});
+// console.log("Проекты с React:", filterByTechnology(projects, "React"));
+// techSelect.addEventListener("change", () => {
+//     renderProjects(filterByTechnology(projects, techSelect.value));
+// });
 
 
 // Задание №11: Сортировка проектов
@@ -839,6 +839,7 @@ let limit = 4;
 let category = "all";
 let technology = "all";
 let sortBy = "default";
+let query = "";
 
 // Задание №12: Счётчик проектов
 const countElement = document.querySelector("#count");
@@ -878,7 +879,8 @@ function updateEmptyState(list) {
 
 // Задание №15: Единое состояние и обновление интерфейса
 function updateProjects() {
-    const filteredByCategory = filterProjects(projects, category);
+    const searched = searchProjects(projects, query);
+    const filteredByCategory = filterProjects(searched, category);
     const filteredByTech = filterByTechnology(filteredByCategory, technology);
     const sorted = sortProjects(filteredByTech, sortBy);
 
@@ -886,6 +888,7 @@ function updateProjects() {
     updateCounter(sorted.length);
     updateEmptyState(sorted);
 }
+
 
 categoryButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -911,5 +914,36 @@ sortSelect.addEventListener("change", () => {
 });
 
 showMoreBtn.addEventListener("click", showMore);
+
+
+// Лаба №13
+// Задания №3-5: Единое обновление проектов:
+const searchInput = document.querySelector("#project-search");
+const clearSearchBtn = document.querySelector("#clear-search");
+
+function searchProjects(list, query = "") {
+    const normalizedQuery = query.trim().toLowerCase();
+    return list.filter((project) =>
+        project.title.toLowerCase().includes(normalizedQuery) ||
+        project.description.toLowerCase().includes(normalizedQuery) ||
+        project.technologies.some((tech) =>
+            tech.toLowerCase().includes(normalizedQuery)
+        )
+    );
+}
+
+searchInput.addEventListener("input", () => {
+    query = searchInput.value;
+    limit = 4;
+    updateProjects();
+});
+
+clearSearchBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    query = "";
+    limit = 4;
+    updateProjects();
+    searchInput.focus();
+});
 
 updateProjects();
