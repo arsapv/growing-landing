@@ -966,8 +966,172 @@ const agreementError = document.querySelector("#agreement-error");
 const messageCounter = document.querySelector("#message-counter");
 const formFeedback = document.querySelector("#form-feedback");
 
+
+// Задание №13: Общая валидация:
+function clearFormState() {
+    const fields = [nameInput, emailInput, phoneInput, serviceSelect, messageInput, agreementInput];
+    const errors = [nameError, emailError, phoneError, serviceError, messageError, agreementError];
+
+    fields.forEach((field) => {
+        field.classList.remove("valid", "invalid");
+        field.removeAttribute("aria-invalid");
+    });
+
+    errors.forEach((error) => {
+        error.textContent = "";
+    });
+
+    messageCounter.textContent = "0 / 500";
+}
+
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
+
+    const a = validateName();
+    const b = validateEmail();
+    const c = validatePhone();
+    const e = validateService();
+    const f = validateMessage();
+    const g = validateAgreement();
+
+    if (!(a && b && c && e && f && g)) {
+        formFeedback.textContent = "Исправьте ошибки в форме перед отправкой.";
+        formFeedback.className = "form-feedback error";
+        return;
+    }
+
     const formData = new FormData(contactForm);
-    console.log(Object.fromEntries(formData));
+    const data = Object.fromEntries(formData);
+    console.log("Отправленные данные формы:", data);
+
+    const selectedServiceTitle = serviceSelect.options[serviceSelect.selectedIndex].text;
+    formFeedback.textContent = `Спасибо, ${data.name}! Заявка на «${selectedServiceTitle}» принята локально.`;
+    formFeedback.className = "form-feedback success";
+
+    contactForm.reset();
+    clearFormState();
+});
+
+// Задание №8: Валидация имени:
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+
+function showResult(input, error, message) {
+    error.textContent = message;
+    input.classList.toggle("invalid", message !== "");
+    input.classList.toggle("valid", message === "");
+    input.setAttribute("aria-invalid", String(message !== ""));
+    return message === "";
+}
+
+function validateName() {
+    const value = nameInput.value.trim();
+    const isLengthValid = value.length >= 2 && value.length <= 50;
+    const isFormatValid = nameRe.test(value);
+
+    if (!isLengthValid) {
+        return showResult(nameInput, nameError, "Имя должно содержать от 2 до 50 символов");
+    }
+    if (!isFormatValid) {
+        return showResult(nameInput, nameError, "Используйте только буквы, пробел или дефис");
+    }
+    return showResult(nameInput, nameError, "");
+}
+
+// Задание №9: Валидация почты:
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateEmail() {
+    const valid = emailRe.test(emailInput.value.trim());
+    return showResult(emailInput, emailError, valid ? "" : "Введите корректный email");
+}
+
+// Задание №10: Валидация телефона:
+const phoneRe = /^\+996\d{9}$/;
+
+function validatePhone() {
+    const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
+    const valid = phoneRe.test(phone);
+    return showResult(
+        phoneInput,
+        phoneError,
+        valid ? "" : "Введите номер в формате +996 (XXX) XXX-XXX"
+    );
+}
+
+// Задание №11: Маска телефона:
+function formatKyrgyzPhone(digits) {
+    let result = digits ? `+996 (${digits.slice(0, 3)}` : "";
+    if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
+    if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+    return result;
+}
+
+function extractNationalDigits(rawValue) {
+    const allDigits = rawValue.replace(/\D/g, "");
+    if (
+        rawValue.trim().startsWith("+996") ||
+        (allDigits.startsWith("996") && allDigits.length > 9)
+    ) {
+        return allDigits.slice(3, 12);
+    }
+    return allDigits.slice(0, 9);
+}
+
+phoneInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Backspace") return;
+
+    const start = phoneInput.selectionStart;
+    const end = phoneInput.selectionEnd;
+    if (start !== end || start === null || start === 0) return;
+
+    const currentValue = phoneInput.value;
+    const charBefore = currentValue[start - 1];
+
+    if (/\D/.test(charBefore)) {
+        event.preventDefault();
+        if (start <= 6) {
+            if (extractNationalDigits(currentValue).length === 0) {
+                phoneInput.value = "";
+            }
+            return;
+        }
+        const digitsBefore = extractNationalDigits(currentValue.slice(0, start));
+        const digitsAfter = currentValue.slice(start).replace(/\D/g, "");
+        const updatedDigits = (digitsBefore.slice(0, -1) + digitsAfter).slice(0, 9);
+        phoneInput.value = formatKyrgyzPhone(updatedDigits);
+    }
+});
+
+phoneInput.addEventListener("input", () => {
+    const digits = extractNationalDigits(phoneInput.value);
+    phoneInput.value = formatKyrgyzPhone(digits);
+});
+
+// Задание №12: Остальные поля:
+function validateService() {
+    const valid = serviceSelect.value !== "";
+    return showResult(serviceSelect, serviceError, valid ? "" : "Выберите услугу из списка");
+}
+
+function validateMessage() {
+    const length = messageInput.value.trim().length;
+    const valid = length >= 10 && length <= 500;
+    return showResult(
+        messageInput,
+        messageError,
+        valid ? "" : "Сообщение должно содержать от 10 до 500 символов"
+    );
+}
+
+function validateAgreement() {
+    const valid = agreementInput.checked;
+    return showResult(
+        agreementInput,
+        agreementError,
+        valid ? "" : "Подтвердите согласие на обработку данных"
+    );
+}
+
+messageInput.addEventListener("input", () => {
+    messageCounter.textContent = `${messageInput.value.length} / 500`;
 });
