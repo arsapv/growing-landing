@@ -947,3 +947,27 @@ clearSearchBtn.addEventListener("click", () => {
 });
 
 updateProjects();
+
+// Задание №7: Получение данных:
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#contact-name");
+const emailInput = document.querySelector("#contact-email");
+const phoneInput = document.querySelector("#contact-phone");
+const serviceSelect = document.querySelector("#contact-service");
+const messageInput = document.querySelector("#contact-message");
+const agreementInput = document.querySelector("#contact-agreement");
+
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const phoneError = document.querySelector("#phone-error");
+const serviceError = document.querySelector("#service-error");
+const messageError = document.querySelector("#message-error");
+const agreementError = document.querySelector("#agreement-error");
+const messageCounter = document.querySelector("#message-counter");
+const formFeedback = document.querySelector("#form-feedback");
+
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(contactForm);
+    console.log(Object.fromEntries(formData));
+});
