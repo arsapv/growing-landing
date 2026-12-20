@@ -535,6 +535,25 @@ function renderSlide() {
         String(reviews.length).padStart(2, "0");
 }
 
+// Лаба №14 — Задания №9–10: Автоматический слайдер и управление таймером
+const slider = document.querySelector("#reviews");
+let intervalId = null;
+
+function startSlider() {
+    if (intervalId !== null) return;
+    intervalId = setInterval(nextSlide, 5000);
+}
+
+function stopSlider() {
+    clearInterval(intervalId);
+    intervalId = null;
+}
+
+slider.addEventListener("mouseenter", stopSlider);
+slider.addEventListener("mouseleave", startSlider);
+
+startSlider();
+
 // Задание №13: Функция nextSlide()
 function nextSlide() {
     currentIndex = (currentIndex + 1) % reviews.length;
