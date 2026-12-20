@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Travel Agency",
+    "description": "Сайт туристического агентства с описанием путешествий.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS"],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/projects/travel.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Coffee House",
+    "description": "Лендинг кофейни с меню и информацией о заведении.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/projects/coffee.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Fitness Club",
+    "description": "Сайт спортивного клуба с расписанием тренировок.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/fitness.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Restaurant Website",
+    "description": "Сайт ресторана - меню и информация.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/projects/restaurant.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Tech Store",
+    "description": "Интернет-магазин электроники и компьютерной техники.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/tech.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Sneaker Shop",
+    "description": "Магазин спортивной обуви с каталогом товаров.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/sneakers.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Book Market",
+    "description": "Онлайн-магазин книг разных жанров.",
+    "category": "shop",
+    "technologies": ["HTML", "JavaScript"],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/projects/books.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Furniture Store",
+    "description": "Онлайн-магазин современной мебели.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/projects/furniture.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Task Manager",
+    "description": "Приложение для управления задачами и планирования.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/tasks.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Weather App",
+    "description": "Приложение для просмотра прогноза погоды.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "React"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/weather.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Music Player",
+    "description": "Музыкальный плеер с управлением воспроизведением.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2024,
+    "image": "images/projects/music.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Calculator",
+    "description": "Простое приложение для математических вычислений.",
+    "category": "app",
+    "technologies": ["HTML", "JavaScript", "React"],
+    "rating": 3,
+    "year": 2023,
+    "image": "images/projects/calculator.jpg"
+  }
+]
