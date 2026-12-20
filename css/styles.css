@@ -1813,3 +1813,77 @@ body.dark .service-order-btn {
     border-color: #3d3770;
     color: #cfc5ff;
 }
+
+/* Лаба №14: Кнопка избранного */
+.project-card {
+    position: relative;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: .65rem;
+    right: .65rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--muted);
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.favorite-btn.active {
+    color: #e11d48;
+    border-color: #fecdd3;
+    background: #fff1f2;
+}
+
+body.dark .favorite-btn {
+    background: #1f1e33;
+    border-color: var(--border);
+    color: var(--muted);
+}
+
+body.dark .favorite-btn.active {
+    color: #fb7185;
+    border-color: #881337;
+    background: #3b1724;
+}
+
+.fav-filter {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    border-radius: 10rem;
+    padding: .7rem 1.1rem;
+    font-size: .88rem;
+    font-weight: 700;
+    transition: background-color 0.25s ease,
+        color 0.25s ease, border-color 0.25s ease;
+}
+
+.fav-filter:hover {
+    border-color: #e11d48;
+    color: #e11d48;
+}
+
+.fav-filter.active {
+    background: #e11d48;
+    color: #fff;
+    border-color: #e11d48;
+}
+
+body.dark .fav-filter {
+    background: #1f1e33;
+    border-color: var(--border);
+    color: var(--ink);
+}
+
+body.dark .fav-filter.active {
+    background: #e11d48;
+    border-color: #e11d48;
+    color: #fff;
+}

@@ -714,6 +714,41 @@ console.log("Есть ли проекты с React:", hasReact); // true
 const hasPython = projects.some((project) => project.technologies.includes("Python"));
 console.log("Есть ли проекты с Python:", hasPython); // false
 
+// Лаба №14 — Задание №7: Избранные проекты
+let favorites = JSON.parse(localStorage.getItem("favorites") ?? "[]");
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter((item) => item !== id);
+    } else {
+        favorites.push(id);
+    }
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    updateProjects();
+}
+
+// Лаба №14 — Задание №8: Фильтрация избранного
+let onlyFavorites = false;
+const favFilterBtn = document.querySelector("#favorites-filter");
+const favCountEl = document.querySelector("#favorites-count");
+
+function updateFavoritesCount() {
+    favCountEl.textContent = favorites.length;
+}
+
+function filterFavorites(items) {
+    return onlyFavorites
+        ? items.filter((p) => favorites.includes(p.id))
+        : items;
+}
+
+favFilterBtn.addEventListener("click", () => {
+    onlyFavorites = !onlyFavorites;
+    favFilterBtn.classList.toggle("active", onlyFavorites);
+    favFilterBtn.setAttribute("aria-pressed", String(onlyFavorites));
+    limit = 4;
+    updateProjects();
+});
 
 // Задание №7: Создание карточки проекта
 function createProjectCard(project) {
@@ -766,6 +801,18 @@ function createProjectCard(project) {
 
     card.appendChild(image);
     card.appendChild(content);
+
+    const isFav = favorites.includes(project.id);
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.classList.add("favorite-btn");
+    heart.classList.toggle("active", isFav);
+    heart.textContent = isFav ? "♥" : "♡";
+    heart.setAttribute("aria-pressed", String(isFav));
+    heart.setAttribute("aria-label", "Избранное");
+    heart.addEventListener("click", () => toggleFavorite(project.id));
+
+    card.appendChild(heart);
 
     return card;
 }
@@ -898,13 +945,14 @@ function updateProjects() {
     const searched = searchProjects(projects, query);
     const filteredByCategory = filterProjects(searched, category);
     const filteredByTech = filterByTechnology(filteredByCategory, technology);
-    const sorted = sortProjects(filteredByTech, sortBy);
+    const filteredByFav = filterFavorites(filteredByTech);
+    const sorted = sortProjects(filteredByFav, sortBy);
 
     renderProjects(sorted, limit);
     updateCounter(sorted.length);
     updateEmptyState(sorted);
+    updateFavoritesCount();
 }
-
 
 categoryButtons.forEach((button) => {
     button.addEventListener("click", () => {
