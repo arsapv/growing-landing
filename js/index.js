@@ -1018,10 +1018,21 @@ function searchProjects(list, query = "") {
     );
 }
 
+// Лаба №14 — Задание №11: Debounce для поиска
+function debounce(fn, delay = 300) {
+    let timerId;
+    return (...args) => {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => fn(...args), delay);
+    };
+}
+
+const delayedUpdate = debounce(updateProjects, 300);
+
 searchInput.addEventListener("input", () => {
     query = searchInput.value;
     limit = 4;
-    updateProjects();
+    delayedUpdate();
 });
 
 clearSearchBtn.addEventListener("click", () => {
