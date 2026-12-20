@@ -302,9 +302,12 @@
                 </label>
                 <small class="field-error" id="agreement-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
+                <button id="send-btn" class="button button-primary" type="submit">Отправить сообщение ↗</button>
                 <p class="form-note">Данные проверяются локально без отправки на сервер.</p>
-                <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+                <div id="form-status" class="form-status" role="status" hidden>
+                    <span class="spinner" hidden></span>
+                    <span id="status-text"></span>
+                </div>
             </form>
         </div>
     </section>

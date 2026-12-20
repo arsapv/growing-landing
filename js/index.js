@@ -1081,8 +1081,6 @@ const serviceError = document.querySelector("#service-error");
 const messageError = document.querySelector("#message-error");
 const agreementError = document.querySelector("#agreement-error");
 const messageCounter = document.querySelector("#message-counter");
-const formFeedback = document.querySelector("#form-feedback");
-
 
 // Задание №13: Общая валидация:
 function clearFormState() {
@@ -1101,33 +1099,59 @@ function clearFormState() {
     messageCounter.textContent = "0 / 500";
 }
 
-contactForm.addEventListener("submit", (event) => {
+// Лаба №14 — Задания №13–14: Асинхронная форма и состояния интерфейса
+let sending = false;
+const formStatus = document.querySelector("#form-status");
+const spinner = formStatus.querySelector(".spinner");
+const statusText = document.querySelector("#status-text");
+const sendBtn = document.querySelector("#send-btn");
+
+function setState(type, message = "") {
+    formStatus.classList.remove("loading", "success", "error");
+    formStatus.classList.add(type);
+    formStatus.hidden = false;
+    spinner.hidden = type !== "loading";
+    statusText.textContent = message;
+    sendBtn.disabled = type === "loading";
+}
+
+contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
 
-    const a = validateName();
-    const b = validateEmail();
-    const c = validatePhone();
-    const e = validateService();
-    const f = validateMessage();
-    const g = validateAgreement();
+    const checks = [
+        validateName(),
+        validateEmail(),
+        validatePhone(),
+        validateService(),
+        validateMessage(),
+        validateAgreement()
+    ];
 
-    if (!(a && b && c && e && f && g)) {
-        formFeedback.textContent = "Исправьте ошибки в форме перед отправкой.";
-        formFeedback.className = "form-feedback error";
+    if (!checks.every(Boolean)) {
+        setState("error", "Исправьте ошибки в форме перед отправкой.");
         return;
     }
 
-    const formData = new FormData(contactForm);
-    const data = Object.fromEntries(formData);
-    console.log("Отправленные данные формы:", data);
+    const data = Object.fromEntries(new FormData(contactForm));
+    console.log("Данные формы:", data);
 
-    const selectedServiceTitle = serviceSelect.options[serviceSelect.selectedIndex].text;
-    formFeedback.textContent = `Спасибо, ${data.name}! Заявка на «${selectedServiceTitle}» принята локально.`;
-    formFeedback.className = "form-feedback success";
+    sending = true;
+    setState("loading", "Отправляем...");
 
-    contactForm.reset();
-    clearFormState();
-    localStorage.removeItem("draft");
+    try {
+        const result = await sendForm(Math.random() > 0.3);
+        contactForm.reset();
+        clearFormState();
+        updateMessageCounter();
+        localStorage.removeItem("draft");
+        setState("success", result);
+    } catch (err) {
+        setState("error", err.message);
+    } finally {
+        sending = false;
+        sendBtn.disabled = false;
+    }
 });
 
 // Задание №8: Валидация имени:
@@ -1289,3 +1313,16 @@ sessionStorage.setItem("visits", String(visits));
 
 const visitsCounter = document.querySelector("#session-visits");
 visitsCounter.textContent = `Загрузок вкладки: ${visits}`;
+
+// Задание №12: Имитация отправки формы (Promise)
+function sendForm(success = true) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (success) {
+                resolve("Заявка принята!");
+            } else {
+                reject(new Error("Ошибка отправки"));
+            }
+        }, 2000);
+    });
+}
