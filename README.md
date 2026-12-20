@@ -73,4 +73,5 @@ Growing_Landing/
 
 ---
 
-Разработано преподавателем Сариевым Б.И.
+## Скриншот
+![Growing Landing](./images/preview.png)
