@@ -913,6 +913,7 @@ categoryButtons.forEach((button) => {
 
         category = button.dataset.category;
         limit = 4;
+        saveFilters();
         updateProjects();
     });
 });
@@ -920,12 +921,14 @@ categoryButtons.forEach((button) => {
 techSelect.addEventListener("change", () => {
     technology = techSelect.value;
     limit = 4;
+    saveFilters();
     updateProjects();
 });
 
 sortSelect.addEventListener("change", () => {
     sortBy = sortSelect.value;
     limit = 4;
+    saveFilters();
     updateProjects();
 });
 
@@ -961,6 +964,26 @@ clearSearchBtn.addEventListener("click", () => {
     updateProjects();
     searchInput.focus();
 });
+
+// Лаба №14 — Задание №4: Сохранение и восстановление фильтров
+function saveFilters() {
+    localStorage.setItem("filters", JSON.stringify({
+        category,
+        technology,
+        sortBy
+    }));
+}
+
+const savedFilters = JSON.parse(localStorage.getItem("filters") ?? "{}");
+category = savedFilters.category ?? category;
+technology = savedFilters.technology ?? technology;
+sortBy = savedFilters.sortBy ?? sortBy;
+
+categoryButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.category === category);
+});
+techSelect.value = technology;
+sortSelect.value = sortBy;
 
 updateProjects();
 
@@ -1026,6 +1049,7 @@ contactForm.addEventListener("submit", (event) => {
 
     contactForm.reset();
     clearFormState();
+    localStorage.removeItem("draft");
 });
 
 // Задание №8: Валидация имени:
@@ -1148,8 +1172,17 @@ function validateAgreement() {
     );
 }
 
-messageInput.addEventListener("input", () => {
+// Лаба №14 — Задание №5: Сохранение черновика сообщения
+function updateMessageCounter() {
     messageCounter.textContent = `${messageInput.value.length} / 500`;
+}
+
+messageInput.value = localStorage.getItem("draft") ?? "";
+updateMessageCounter();
+
+messageInput.addEventListener("input", () => {
+    updateMessageCounter();
+    localStorage.setItem("draft", messageInput.value);
 });
 
 // Задание №14: Связь услуг с формой:
@@ -1171,3 +1204,10 @@ const restoredProjects = JSON.parse(jsonProjects);
 
 console.log('Тип после stringify:', typeof jsonProjects);
 console.log('Длина после parse:', restoredProjects.length);
+
+// Задание №6: Счётчик загрузок вкладки (sessionStorage)
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+
+const visitsCounter = document.querySelector("#session-visits");
+visitsCounter.textContent = `Загрузок вкладки: ${visits}`;
