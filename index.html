@@ -97,6 +97,7 @@
                     <h2>Что я могу <em>создать.</em></h2></div>
                 <p class="section-intro">Пока карточки статические. Позже будем управлять содержимым с помощью
                     JavaScript.</p></div>
+            <p id="services-status" role="status" hidden></p>
             <div class="cards" id="services-list"></div>
         </div>
     </section>
@@ -157,6 +158,8 @@
         </div>
 
         <p id="count">Найдено проектов: 12</p>
+        <p id="content-status" role="status" hidden></p>
+        <button id="retry" class="button button-outline" type="button" hidden>Повторить</button>
 
         <div class="projects-grid" id="projects-list">
         </div>
@@ -224,7 +227,8 @@
             <div class="section-heading">
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
-                <p class="section-intro">Подготовленный HTML-блок. На лекции №11 превратим его в слайдер.</p></div>
+                    <p class="section-intro">Подготовленный HTML-блок. На лекции №11 превратим его в слайдер.</p></div>
+                    <p id="reviews-status" role="status" hidden></p>
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
                 <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
@@ -319,5 +323,6 @@
     </div>
 </footer>
 <script src="js/index.js" defer></script>
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>
