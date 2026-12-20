@@ -75,3 +75,14 @@ Growing_Landing/
 
 ## Скриншот
 ![Growing Landing](./images/preview.png)
+
+## Запуск проекта
+Поскольку используются `fetch()` и ES Modules (`type="module"`), открывать `index.html` через `file://` нельзя — нужен локальный HTTP-сервер:
+
+1. Клонируйте репозиторий:
+   ```bash
+   git clone <ссылка-на-репозиторий>
+
+2. Откройте папку проекта в VS Code.
+
+3. Установите расширение Live Server и нажмите Go Live.
