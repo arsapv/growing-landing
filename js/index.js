@@ -451,24 +451,23 @@ renderServices (developer.services);
 const themeBtn = document.querySelector("#theme-toggle");
 console.log(themeBtn);
 
-// Задание №3–5: Реакция на click, переключение темы, иконка и aria-атрибуты
-themeBtn.addEventListener("click", (event) => {
-    console.log("Тип события:", event.type);
-    console.log("Элемент:", event.target);
+// Обновлено в Лабе №14 (Задание №3: Сохранение темы)
+function applyTheme(dark) {
+    document.body.classList.toggle("dark", dark);
+    themeBtn.textContent = dark ? "☀" : "☾";
+    themeBtn.setAttribute(
+        "aria-label",
+        dark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
+    );
+    themeBtn.setAttribute("aria-pressed", String(dark));
+}
 
-    document.body.classList.toggle("dark");
+applyTheme(localStorage.getItem("theme") === "dark");
 
-    const isDark = document.body.classList.contains("dark");
-
-    if (isDark) {
-        themeBtn.textContent = "☀";
-        themeBtn.setAttribute("aria-label", "Переключить на светлую тему");
-        themeBtn.setAttribute("aria-pressed", "true");
-    } else {
-        themeBtn.textContent = "☾";
-        themeBtn.setAttribute("aria-label", "Переключить на тёмную тему");
-        themeBtn.setAttribute("aria-pressed", "false");
-    }
+themeBtn.addEventListener("click", () => {
+    const dark = !document.body.classList.contains("dark");
+    applyTheme(dark);
+    localStorage.setItem("theme", dark ? "dark" : "light");
 });
 
 // Задание №6, 8-10: Готовый FAQ-аккордеон
@@ -1163,3 +1162,12 @@ document.querySelector("#services-list").addEventListener("click", (event) => {
     contactForm.scrollIntoView({ behavior: "smooth" });
     nameInput.focus({ preventScroll: true });
 });
+
+// Лаба №14
+// Задание №1: Работа с JSON
+console.log('Лабораторная работа №14:');
+const jsonProjects = JSON.stringify(projects);
+const restoredProjects = JSON.parse(jsonProjects);
+
+console.log('Тип после stringify:', typeof jsonProjects);
+console.log('Длина после parse:', restoredProjects.length);
