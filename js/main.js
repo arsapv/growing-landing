@@ -1,3 +1,4 @@
 import { reload } from "./content.js";
+import { loadBlog } from "./blog.js";
 
-reload();
+Promise.allSettled([reload(), loadBlog()]).catch(console.error);

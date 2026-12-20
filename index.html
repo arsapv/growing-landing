@@ -15,7 +15,8 @@
         <label class="burger" for="nav-toggle"
                aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a>
+            <a href="#blog">Blog</a><a href="#contact">Контакты</a>
         </nav>
         <button class="theme-toggle" type="button" id="theme-toggle"
                 aria-label="Переключить тему">☾
@@ -262,7 +263,39 @@
                 <small>Активируем с помощью функций на лекции №12.</small></div>
         </div>
     </section>
+    <section class="section section-soft" id="blog">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">Blog / API</p>
+                    <h2>Полезные <em>статьи.</em></h2>
+                </div>
+                <p class="section-intro">Публикации, авторы и комментарии загружаются из внешнего REST API JSONPlaceholder.</p>
+            </div>
 
+            <div class="blog-controls">
+                <div class="search-field">
+                    <label for="blog-search">Поиск по заголовку</label>
+                    <input id="blog-search" type="search" placeholder="Поиск статьи">
+                </div>
+
+                <label class="select-field" for="blog-author">
+                    Автор
+                    <select id="blog-author" aria-label="Автор">
+                        <option value="all">Все авторы</option>
+                    </select>
+                </label>
+            </div>
+
+            <p id="blog-status" role="status" hidden></p>
+            <button id="blog-retry" class="button button-outline" type="button" hidden>Повторить</button>
+
+            <div class="blog-grid" id="blog-list"></div>
+
+            <button id="blog-more" class="button button-primary" type="button" hidden>Показать ещё</button>
+        </div>
+    </section>
+    
     <section class="section contact-section" id="contact">
         <div class="container contact-grid">
             <div><p class="section-label">08 / Контакты</p>

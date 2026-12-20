@@ -1930,3 +1930,146 @@ body.dark .fav-filter.active {
 .form-status.error {
     color: #ff9c9c;
 }
+
+/* Лаба №15: Раздел Blog */
+.blog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    overflow-wrap: break-word;
+}
+
+.blog-card h3 {
+    margin: 0;
+    font-family: Manrope, sans-serif;
+    font-size: 1.08rem;
+    line-height: 1.35;
+}
+
+.blog-body {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+.blog-author {
+    margin: auto 0 0;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.blog-toggle-btn {
+    align-self: flex-start;
+    border: 1px solid #ded7ff;
+    background: #f6f3ff;
+    color: var(--accent);
+    border-radius: .65rem;
+    padding: .55rem .95rem;
+    font-size: .82rem;
+    font-weight: 800;
+}
+
+.blog-toggle-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.blog-toggle-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.blog-comments {
+    display: grid;
+    gap: .65rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--border);
+}
+
+.blog-comments-status {
+    margin: 0;
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+.blog-comment {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: .75rem;
+}
+
+.blog-comment strong {
+    display: block;
+    font-size: .82rem;
+    margin-bottom: .3rem;
+}
+
+.blog-comment p {
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+#blog-more {
+    display: block;
+    margin: 2rem auto 0;
+}
+
+body.dark .blog-card {
+    background: #1f1e33;
+    border-color: var(--border);
+    color: var(--ink);
+}
+
+body.dark .blog-comment {
+    background: #181729;
+    border-color: var(--border);
+}
+
+body.dark .blog-toggle-btn {
+    background: #2c2752;
+    border-color: #3d3770;
+    color: #cfc5ff;
+}
+
+@media (max-width: 60rem) {
+    .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 48rem) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-controls .search-field,
+    .blog-controls .search-field input,
+    .blog-controls .select-field,
+    .blog-controls .select-field select {
+        width: 100%;
+    }
+}
