@@ -86,3 +86,6 @@ Growing_Landing/
 2. Откройте папку проекта в VS Code.
 
 3. Установите расширение Live Server и нажмите Go Live.
+
+## Публичная ссылка
+GitHub Pages: https://arsapv.github.io/growing-landing/
